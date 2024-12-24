@@ -1,0 +1,17 @@
+VAR
+	MpAxisMaster : MpAxisBasic;
+	AxisMasterParam : MpAxisBasicParType;
+	MpAxisSlave : MpAxisBasic;
+	AxisSlaveParam : MpAxisBasicParType;
+	MpAxisCoupling_0 : MpAxisCoupling;
+	CouplingParam : MpAxisCouplingParType;
+	axesCtrl : axesCtrl_type;
+	MC_GearInPos_0 : MC_GearInPos;
+	MpAxisCamSequencer_0 : MpAxisCamSequencer;
+	CamSequencerParam : MpAxisCamSequencerParType;
+	CamAutomatParam : McAcpAxCamAutParType;
+	numberOfNotches : USINT := 1;
+	Update : BOOL;
+	MC_BR_CamAutomatSetPar_AcpAx_0 : MC_BR_CamAutomatSetPar_AcpAx;
+	CamAutomatDefinition : McAcpAxCamAutDefineType;
+END_VAR

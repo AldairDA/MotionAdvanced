@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio FileVersion="4.9"?>
+<Package xmlns="http://br-automation.co.at/AS/Package">
+  <Objects>
+    <Object Type="File" Description="Local variables">AxesCtrl.var</Object>
+    <Object Type="File" Description="Local data types">AxesCtrl.typ</Object>
+    <Object Type="Program" Language="IEC">AxesCtrl</Object>
+  </Objects>
+</Package>
