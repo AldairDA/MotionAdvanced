@@ -1,0 +1,191 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Data>
+	<Object objecttypeid="1" name="Scene" visible="1" mask="" binding="" jointoparent="0">
+		<ParID parid="80" val="FALSE"/>
+		<ParID parid="81" val="60"/>
+		<ParID parid="82" val="1.94872"/>
+		<ParID parid="90" val="0"/>
+		<ParID parid="100" val="448.205"/>
+		<ParID parid="101" val="-62.0511"/>
+		<ParID parid="102" val="5737.31"/>
+		<ParID parid="103" val="0"/>
+		<ParID parid="104" val="0"/>
+		<ParID parid="105" val="-1"/>
+		<ParID parid="106" val="1"/>
+		<ParID parid="107" val="-2.08616e-07"/>
+		<ParID parid="108" val="0"/>
+		<ParID parid="110" val="0.5"/>
+		<ParID parid="120" val="1,1,1"/>
+		<ParID parid="140" val="0.75,0.75,0.75"/>
+		<ParID parid="145" val=""/>
+		<ParID parid="146" val="0"/>
+		<Object objecttypeid="2" name="Light 1" visible="1" mask="" binding="" jointoparent="0">
+			<ParID parid="100" val="1500"/>
+			<ParID parid="101" val="-3000"/>
+			<ParID parid="102" val="-3000"/>
+			<ParID parid="130" val="1"/>
+			<ParID parid="140" val="0,0.5,1"/>
+			<ParID parid="150" val="FALSE"/>
+		</Object>
+		<Object objecttypeid="2" name="Light 2" visible="1" mask="" binding="" jointoparent="0">
+			<ParID parid="100" val="0"/>
+			<ParID parid="101" val="0"/>
+			<ParID parid="102" val="6000"/>
+			<ParID parid="130" val="1"/>
+			<ParID parid="140" val="1,1,1"/>
+			<ParID parid="150" val="FALSE"/>
+		</Object>
+		<Object objecttypeid="110" name="base" visible="1" mask="" binding="" jointoparent="0">
+			<ParID parid="100" val="0"/>
+			<ParID parid="101" val="0"/>
+			<ParID parid="102" val="0"/>
+			<ParID parid="103" val="0"/>
+			<ParID parid="104" val="0"/>
+			<ParID parid="105" val="0"/>
+			<ParID parid="106" val="1"/>
+			<ParID parid="107" val="1"/>
+			<ParID parid="108" val="1"/>
+			<ParID parid="120" val=".\podstawa.stl"/>
+			<ParID parid="121" val="3: Grey Matte"/>
+			<ParID parid="130" val="1"/>
+			<Object objecttypeid="180" name="Cone" visible="1" mask="" binding="" jointoparent="0">
+				<ParID parid="100" val="0"/>
+				<ParID parid="101" val="1100"/>
+				<ParID parid="102" val="0"/>
+				<ParID parid="103" val="0"/>
+				<ParID parid="104" val="0"/>
+				<ParID parid="105" val="0"/>
+				<ParID parid="106" val="1"/>
+				<ParID parid="107" val="1"/>
+				<ParID parid="108" val="1"/>
+				<ParID parid="120" val="8: Black Matte"/>
+				<ParID parid="121" val="32"/>
+				<ParID parid="122" val="FALSE"/>
+				<ParID parid="123" val="FALSE"/>
+				<ParID parid="140" val="100"/>
+				<ParID parid="141" val="100"/>
+				<ParID parid="142" val="500"/>
+				<Object objecttypeid="110" name="gAxis1" visible="1" mask="#103:4#16:11" binding="#103*::AsGlobalPV:MpAxisSlave.Position" jointoparent="0">
+					<ParID parid="100" val="0"/>
+					<ParID parid="101" val="-100"/>
+					<ParID parid="102" val="500"/>
+					<ParID parid="103" val="122.2"/>
+					<ParID parid="104" val="0"/>
+					<ParID parid="105" val="0"/>
+					<ParID parid="106" val="1"/>
+					<ParID parid="107" val="1"/>
+					<ParID parid="108" val="1"/>
+					<ParID parid="120" val=".\zebatka.stl"/>
+					<ParID parid="121" val="9: Violet Matte"/>
+					<ParID parid="130" val="1"/>
+				</Object>
+			</Object>
+			<Object objecttypeid="180" name="Cone" visible="1" mask="" binding="" jointoparent="0">
+				<ParID parid="100" val="0"/>
+				<ParID parid="101" val="-900"/>
+				<ParID parid="102" val="150"/>
+				<ParID parid="103" val="0"/>
+				<ParID parid="104" val="0"/>
+				<ParID parid="105" val="0"/>
+				<ParID parid="106" val="1"/>
+				<ParID parid="107" val="1"/>
+				<ParID parid="108" val="1"/>
+				<ParID parid="120" val="8: Black Matte"/>
+				<ParID parid="121" val="32"/>
+				<ParID parid="122" val="FALSE"/>
+				<ParID parid="123" val="FALSE"/>
+				<ParID parid="140" val="100"/>
+				<ParID parid="141" val="100"/>
+				<ParID parid="142" val="500"/>
+				<Object objecttypeid="110" name="gAxis2" visible="1" mask="#103:4#16:11" binding="#103*::AsGlobalPV:MpAxisMaster.Position" jointoparent="0">
+					<ParID parid="100" val="0"/>
+					<ParID parid="101" val="-30"/>
+					<ParID parid="102" val="500"/>
+					<ParID parid="103" val="55"/>
+					<ParID parid="104" val="0"/>
+					<ParID parid="105" val="0"/>
+					<ParID parid="106" val="0.9"/>
+					<ParID parid="107" val="0.9"/>
+					<ParID parid="108" val="1"/>
+					<ParID parid="120" val=".\zebatka.stl"/>
+					<ParID parid="121" val="7: White Matte"/>
+					<ParID parid="130" val="1"/>
+					<Object objecttypeid="180" name="Cone" visible="1" mask="" binding="#100*-800#101*0#102*23#103*200" jointoparent="0">
+						<ParID parid="100" val="0"/>
+						<ParID parid="101" val="800"/>
+						<ParID parid="102" val="150"/>
+						<ParID parid="103" val="0"/>
+						<ParID parid="104" val="0"/>
+						<ParID parid="105" val="0"/>
+						<ParID parid="106" val="1"/>
+						<ParID parid="107" val="1"/>
+						<ParID parid="108" val="1"/>
+						<ParID parid="120" val="5: Green Matte"/>
+						<ParID parid="121" val="32"/>
+						<ParID parid="122" val="FALSE"/>
+						<ParID parid="123" val="FALSE"/>
+						<ParID parid="140" val="200"/>
+						<ParID parid="141" val="200"/>
+						<ParID parid="142" val="100"/>
+					</Object>
+				</Object>
+			</Object>
+		</Object>
+	</Object>
+	<Materials>
+		<Material ID="0" Name="Undefined" Ambient="0.100000 0.100000 0.100000 1.000000" Specular="0.000000 0.000000 0.000000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="32.000000"/>
+		<Material ID="1" Name="Red Matte" Ambient="0.700000 0.050000 0.050000 1.000000" Specular="0.000000 0.000000 0.000000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="64.000000"/>
+		<Material ID="2" Name="Blue Matte" Ambient="0.100000 0.100000 0.800000 1.000000" Specular="0.000000 0.000000 0.000000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="64.000000"/>
+		<Material ID="3" Name="Grey Matte" Ambient="0.400000 0.400000 0.400000 1.000000" Specular="0.000000 0.000000 0.000000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="64.000000"/>
+		<Material ID="4" Name="Yellow Matte" Ambient="0.800000 0.800000 0.000000 1.000000" Specular="0.000000 0.000000 0.000000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="64.000000"/>
+		<Material ID="5" Name="Green Matte" Ambient="0.100000 0.800000 0.100000 1.000000" Specular="0.000000 0.000000 0.000000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="64.000000"/>
+		<Material ID="6" Name="Orange Matte" Ambient="0.800000 0.400000 0.000000 1.000000" Specular="0.000000 0.000000 0.000000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="64.000000"/>
+		<Material ID="7" Name="White Matte" Ambient="0.900000 0.900000 0.900000 1.000000" Specular="0.000000 0.000000 0.000000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="64.000000"/>
+		<Material ID="8" Name="Black Matte" Ambient="0.100000 0.100000 0.100000 1.000000" Specular="0.000000 0.000000 0.000000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="64.000000"/>
+		<Material ID="9" Name="Violet Matte" Ambient="0.700000 0.000000 0.700000 1.000000" Specular="0.000000 0.000000 0.000000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="64.000000"/>
+		<Material ID="10" Name="Metal Shine" Ambient="0.200000 0.200000 0.200000 1.000000" Specular="0.800000 0.800000 1.000000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="25.000000"/>
+		<Material ID="11" Name="Red Metal Shine" Ambient="0.600000 0.000000 0.000000 1.000000" Specular="1.000000 0.700000 0.700000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="10.000000"/>
+		<Material ID="12" Name="Yellow Metal Shine" Ambient="0.500000 0.500000 0.000000 1.000000" Specular="0.600000 0.600000 0.850000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="25.000000"/>
+		<Material ID="13" Name="Black Metal Shine" Ambient="0.200000 0.200000 0.200000 1.000000" Specular="0.500000 0.500000 0.500000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="12.500000"/>
+		<Material ID="14" Name="Cyan Matte" Ambient="0.000000 0.500000 0.500000 1.000000" Specular="0.000000 0.000000 0.000000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="64.000000"/>
+		<Material ID="15" Name="Magenta Matte" Ambient="0.500000 0.000000 0.500000 1.000000" Specular="0.000000 0.000000 0.000000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="64.000000"/>
+		<Material ID="16" Name="Light Grey Matte" Ambient="0.700000 0.700000 0.700000 1.000000" Specular="0.000000 0.000000 0.000000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="64.000000"/>
+		<Material ID="17" Name="Cerulean Blue Shine" Ambient="0.000000 0.540000 0.750000 1.000000" Specular="0.600000 0.600000 0.850000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="25.000000"/>
+		<Material ID="18" Name="Silver" Ambient="0.550000 0.600000 0.650000 1.000000" Specular="0.500000 0.550000 0.600000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="64.000000"/>
+		<Material ID="19" Name="New material" Ambient="0.300000 0.500000 0.500000 1.000000" Specular="1.000000 0.000000 0.000000 1.000000" Emission="0.410000 0.000000 0.590000 1.000000" Shininess="64.000000"/>
+		<Material ID="20" Name="Dark Blue Metal" Ambient="0.200000 0.200000 0.300000 1.000000" Specular="0.800000 0.800000 1.000000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="25.000000"/>
+		<Material ID="21" Name="Dark Yellow Metal" Ambient="0.200000 0.200000 0.000000 1.000000" Specular="0.900000 0.900000 0.800000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="25.000000"/>
+		<Material ID="22" Name="Dark Red Metal" Ambient="0.300000 0.100000 0.100000 1.000000" Specular="1.000000 0.800000 0.800000 1.000000" Emission="0.000000 0.000000 0.000000 1.000000" Shininess="25.000000"/>
+	</Materials>
+	<Views>
+		<View ID="2" Name="View_2" Zoom="1.948718" Perspective="0" ViewPoint="448.205170 -62.051086 5737.312988" ViewVector="0.000000 0.000000 -1.000000" AxisOrientation="1.000000 -0.000000 0.000000"/>
+		<View ID="1" Name="default" Zoom="1.948717" Perspective="0" ViewPoint="554.379028 116.619003 6421.560059" ViewVector="0.000000 -0.000000 -1.000000" AxisOrientation="0.000000 1.000000 -0.000000"/>
+	</Views>
+	<Connection>
+		<PVI>
+			<NameTask>
+				vis
+			</NameTask>
+			<NameTime>
+			</NameTime>
+			<NameVariable>
+				vis
+			</NameVariable>
+			<ExtraSettings>
+			</ExtraSettings>
+			<ConectionParameters>
+			</ConectionParameters>
+			<RF>
+			</RF>
+			<DAIP>
+				127.0.0.1
+			</DAIP>
+			<Size>
+				0
+			</Size>
+			<TimerModeOn>
+				0
+			</TimerModeOn>
+		</PVI>
+	</Connection>
+</Data>
