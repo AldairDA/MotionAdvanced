@@ -128,16 +128,16 @@ PROGRAM _CYCLIC
 			
 			AxisMasterParam.Direction 		:= mcDIR_SHORTEST_WAY;
 			AxisMasterParam.Position 		:= 0;
-			AxisMasterParam.Velocity 		:= 1000;
-			AxisMasterParam.Acceleration 	:= 1000;
-			AxisMasterParam.Deceleration 	:= 1000;
+			AxisMasterParam.Velocity 		:= 100;
+			AxisMasterParam.Acceleration 	:= 100;
+			AxisMasterParam.Deceleration 	:= 100;
 			MpAxisMaster.MoveAbsolute		:= TRUE;
 			
 			AxisSlaveParam.Direction	:= mcDIR_SHORTEST_WAY;
 			AxisSlaveParam.Position 	:= 0;
-			AxisSlaveParam.Velocity 	:= 1000;
-			AxisSlaveParam.Acceleration := 1000;
-			AxisSlaveParam.Deceleration := 1000;
+			AxisSlaveParam.Velocity 	:= 100;
+			AxisSlaveParam.Acceleration := 100;
+			AxisSlaveParam.Deceleration := 100;
 			MpAxisSlave.MoveAbsolute 	:= TRUE;
 			
 			IF MpAxisMaster.MoveDone AND MpAxisSlave.MoveDone THEN
@@ -215,6 +215,10 @@ PROGRAM _CYCLIC
 			END_IF;
 		
 		AX_IN_SYNC:
+			
+			IF EDGEPOS( ButtonReady) THEN
+			axesCtrl.state := AX_HOME_ABSOLUT;	
+			END_IF;
 			
 			IF Update THEN
 				ActionCrossCuter;

@@ -5,14 +5,14 @@
 		<ParID parid="81" val="60"/>
 		<ParID parid="82" val="1.94872"/>
 		<ParID parid="90" val="0"/>
-		<ParID parid="100" val="448.205"/>
-		<ParID parid="101" val="-62.0511"/>
-		<ParID parid="102" val="5737.31"/>
+		<ParID parid="100" val="0.000155317"/>
+		<ParID parid="101" val="1000"/>
+		<ParID parid="102" val="5742.08"/>
 		<ParID parid="103" val="0"/>
 		<ParID parid="104" val="0"/>
 		<ParID parid="105" val="-1"/>
 		<ParID parid="106" val="1"/>
-		<ParID parid="107" val="-2.08616e-07"/>
+		<ParID parid="107" val="8.64267e-07"/>
 		<ParID parid="108" val="0"/>
 		<ParID parid="110" val="0.5"/>
 		<ParID parid="120" val="1,1,1"/>
@@ -69,9 +69,9 @@
 					<ParID parid="100" val="0"/>
 					<ParID parid="101" val="-100"/>
 					<ParID parid="102" val="500"/>
-					<ParID parid="103" val="122.2"/>
+					<ParID parid="103" val="0"/>
 					<ParID parid="104" val="0"/>
-					<ParID parid="105" val="0"/>
+					<ParID parid="105" val="180"/>
 					<ParID parid="106" val="1"/>
 					<ParID parid="107" val="1"/>
 					<ParID parid="108" val="1"/>
@@ -101,7 +101,7 @@
 					<ParID parid="100" val="0"/>
 					<ParID parid="101" val="-30"/>
 					<ParID parid="102" val="500"/>
-					<ParID parid="103" val="55"/>
+					<ParID parid="103" val="0"/>
 					<ParID parid="104" val="0"/>
 					<ParID parid="105" val="0"/>
 					<ParID parid="106" val="0.9"/>

@@ -14,4 +14,5 @@ VAR
 	Update : BOOL;
 	MC_BR_CamAutomatSetPar_AcpAx_0 : MC_BR_CamAutomatSetPar_AcpAx;
 	CamAutomatDefinition : McAcpAxCamAutDefineType;
+	ButtonReady : BOOL;
 END_VAR
