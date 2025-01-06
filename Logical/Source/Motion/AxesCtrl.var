@@ -15,4 +15,5 @@ VAR
 	MC_BR_CamAutomatSetPar_AcpAx_0 : MC_BR_CamAutomatSetPar_AcpAx;
 	CamAutomatDefinition : McAcpAxCamAutDefineType;
 	ButtonReady : BOOL;
+	HoleJump : REAL;
 END_VAR

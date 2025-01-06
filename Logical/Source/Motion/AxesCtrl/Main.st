@@ -45,7 +45,8 @@ PROGRAM _INIT
 	CamSequencerParam.CamSequence.Set.Command	   	:= mcSET_UPDATE_FROM_ADR;
 	
 	CamAutomatDefinition.DataAddress := ADR(CamAutomatParam);
-	
+	//constante para el numero de saltos en el Slave
+	HoleJump := 1;
 	
 END_PROGRAM
 
@@ -217,7 +218,7 @@ PROGRAM _CYCLIC
 		AX_IN_SYNC:
 			
 			IF EDGEPOS( ButtonReady) THEN
-			axesCtrl.state := AX_HOME_ABSOLUT;	
+			axesCtrl.state := AX_HOMING_PROCESS;	
 			END_IF;
 			
 			IF Update THEN

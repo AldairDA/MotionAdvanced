@@ -297,11 +297,11 @@
             <Selector ID="Cam" Value="Predefined">
               <Property ID="PredefinedCam" Value="OneToOne" />
             </Selector>
-            <Property ID="MasterFactor" Value="880" />
-            <Property ID="SlaveFactor" Value="880" />
+            <Property ID="MasterFactor" Value="360" />
+            <Property ID="SlaveFactor" Value="360" />
             <Selector ID="CompensationMode" Value="DistancesBetweenCams">
-              <Property ID="MasterDistance" Value="56" />
-              <Property ID="SlaveDistance" Value="56" />
+              <Property ID="MasterDistance" Value="162" />
+              <Property ID="SlaveDistance" Value="162" />
               <Selector ID="AdvancedParameters" Value="NotUsed" />
             </Selector>
             <Group ID="AdvancedParameters">
@@ -322,10 +322,10 @@
               <Property ID="PredefinedCam" Value="ZeroPoint" />
             </Selector>
             <Property ID="MasterFactor" Value="1" />
-            <Property ID="SlaveFactor" Value="-1" />
+            <Property ID="SlaveFactor" Value="1" />
             <Selector ID="CompensationMode" Value="DistancesBetweenCams">
-              <Property ID="MasterDistance" Value="270" />
-              <Property ID="SlaveDistance" Value="56" />
+              <Property ID="MasterDistance" Value="324" />
+              <Property ID="SlaveDistance" Value="-72" />
               <Selector ID="AdvancedParameters" Value="NotUsed" />
             </Selector>
             <Group ID="AdvancedParameters">
@@ -343,15 +343,11 @@
           </Group>
           <Group ID="State[3]">
             <Selector ID="Cam" Value="Predefined">
-              <Property ID="PredefinedCam" Value="ZeroPoint" />
+              <Property ID="PredefinedCam" Value="OneToOne" />
             </Selector>
-            <Property ID="MasterFactor" Value="1" />
-            <Property ID="SlaveFactor" Value="-1" />
-            <Selector ID="CompensationMode" Value="DistancesBetweenCams">
-              <Property ID="MasterDistance" Value="360" />
-              <Property ID="SlaveDistance" Value="-108" />
-              <Selector ID="AdvancedParameters" Value="NotUsed" />
-            </Selector>
+            <Property ID="MasterFactor" Value="360" />
+            <Property ID="SlaveFactor" Value="360" />
+            <Selector ID="CompensationMode" Value="NoCompensation" />
             <Group ID="AdvancedParameters">
               <Property ID="RepeatCounterInit" Value="0" />
               <Selector ID="MasterValueSource" Value="CommonMaster" />
@@ -361,7 +357,7 @@
                 <Property ID="Type" Value="StateEnd" />
                 <Property ID="Transition" Value="EndOfState" />
                 <Property ID="SynchronousUpdate" Value="NotUsed" />
-                <Property ID="NextState" Value="1" />
+                <Property ID="NextState" Value="2" />
               </Group>
             </Group>
           </Group>
