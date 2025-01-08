@@ -56,6 +56,8 @@ PROGRAM _CYCLIC
 		
 		AX_INIT:
 			
+			MpAxisCamSequencer_0.EndSequence   	:= FALSE;
+			
 			IF MpAxisMaster.Info.CommunicationState = mcCOMM_STATE_ACTIVE AND MpAxisMaster.Active THEN
 	  			axesCtrl.status.masterInitialized := TRUE;
 			END_IF;
@@ -68,7 +70,8 @@ PROGRAM _CYCLIC
 			END_IF;
 		
 		AX_CONFIG:
-			
+//			MpAxisMaster.Power := FALSE;
+//			MpAxisSlave.Power  := FALSE;
 			AxisMasterParam.Homing.Mode := mcHOMING_DEFAULT;
 			MpAxisMaster.Update       := TRUE;
 			MpAxisMaster();
@@ -217,8 +220,21 @@ PROGRAM _CYCLIC
 		
 		AX_IN_SYNC:
 			
-			IF EDGEPOS( ButtonReady) THEN
-			axesCtrl.state := AX_HOMING_PROCESS;	
+			IF EDGEPOS (ButtonVelocity) THEN
+				MpAxisMaster.MoveVelocity := TRUE;
+//			ELSE
+//				MpAxisMaster.MoveVelocity := FALSE;
+			END_IF;
+			
+			IF EDGEPOS (ButtonStop) THEN
+				MpAxisMaster.MoveVelocity := FALSE;
+			END_IF;
+			
+			IF EDGEPOS( ButtonHome) THEN
+				MpAxisMaster.MoveVelocity 			:= FALSE;
+				MpAxisCamSequencer_0.StartSequence 	:= FALSE;
+				MpAxisCamSequencer_0.EndSequence   	:= TRUE;
+				axesCtrl.state 						:= AX_INIT;	
 			END_IF;
 			
 			IF Update THEN

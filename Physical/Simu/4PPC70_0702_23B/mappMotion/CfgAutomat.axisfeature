@@ -325,7 +325,7 @@
             <Property ID="SlaveFactor" Value="1" />
             <Selector ID="CompensationMode" Value="DistancesBetweenCams">
               <Property ID="MasterDistance" Value="324" />
-              <Property ID="SlaveDistance" Value="-72" />
+              <Property ID="SlaveDistance" Value="-36" />
               <Selector ID="AdvancedParameters" Value="NotUsed" />
             </Selector>
             <Group ID="AdvancedParameters">

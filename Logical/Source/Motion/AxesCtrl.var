@@ -14,6 +14,8 @@ VAR
 	Update : BOOL;
 	MC_BR_CamAutomatSetPar_AcpAx_0 : MC_BR_CamAutomatSetPar_AcpAx;
 	CamAutomatDefinition : McAcpAxCamAutDefineType;
-	ButtonReady : BOOL;
+	ButtonHome : BOOL;
 	HoleJump : REAL;
+	ButtonVelocity : BOOL;
+	ButtonStop : BOOL;
 END_VAR
