@@ -18,4 +18,8 @@ VAR
 	HoleJump : REAL;
 	ButtonVelocity : BOOL;
 	ButtonStop : BOOL;
+	ErrorCommand : BOOL;
+	ButtonReset : BOOL;
+	ErrorClear : BOOL;
+	ButtonPower : BOOL;
 END_VAR

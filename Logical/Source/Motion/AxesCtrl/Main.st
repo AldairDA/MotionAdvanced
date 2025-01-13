@@ -52,11 +52,18 @@ END_PROGRAM
 
 PROGRAM _CYCLIC
 	
+	IF MpAxisMaster.Error OR MpAxisSlave.Error THEN
+		axesCtrl.state := AX_ERROR_ACTIVE;
+	END_IF;
+	
 	CASE axesCtrl.state OF
 		
 		AX_INIT:
-			
+			MpAxisMaster.Enable     			:= TRUE;
+			MpAxisSlave.Enable     				:= TRUE;
 			MpAxisCamSequencer_0.EndSequence   	:= FALSE;
+			MpAxisMaster.MoveAbsolute 			:= FALSE;
+			MpAxisSlave.MoveAbsolute 			:= FALSE;
 			
 			IF MpAxisMaster.Info.CommunicationState = mcCOMM_STATE_ACTIVE AND MpAxisMaster.Active THEN
 	  			axesCtrl.status.masterInitialized := TRUE;
@@ -164,6 +171,17 @@ PROGRAM _CYCLIC
 				axesCtrl.state 				:= AX_SYNC_PROCESS;
 			END_IF;
 			
+//			IF MpAxisMaster.Error OR MpAxisSlave.Error THEN
+//				MpAxisMaster.ErrorReset := TRUE;
+//				MpAxisSlave.ErrorReset 	:= TRUE;
+//				ErrorCommand 			:= TRUE;
+//			END_IF;
+			
+//			IF ErrorCommand THEN
+//				MpAxisMaster.Power 		:= FALSE;
+//				MpAxisSlave.Power  		:= FALSE;
+//				axesCtrl.state 		:= AX_INIT;
+//			END_IF;
 			
 		AX_READY:
 			
@@ -230,8 +248,8 @@ PROGRAM _CYCLIC
 				MpAxisMaster.MoveVelocity := FALSE;
 			END_IF;
 			
-			IF EDGEPOS( ButtonHome) THEN
-				MpAxisMaster.MoveVelocity 			:= FALSE;
+			IF EDGEPOS( ButtonHome) AND (NOT MpAxisMaster.MoveVelocity) THEN
+				(*MpAxisMaster.MoveVelocity 			:= FALSE;*)
 				MpAxisCamSequencer_0.StartSequence 	:= FALSE;
 				MpAxisCamSequencer_0.EndSequence   	:= TRUE;
 				axesCtrl.state 						:= AX_INIT;	
@@ -249,18 +267,71 @@ PROGRAM _CYCLIC
 		
 		AX_ERROR_ACTIVE:
 			
-			MpAxisCoupling_0.Gear := FALSE;
+			MpAxisCoupling_0.Gear 				:= FALSE;
+			MpAxisMaster.Power 					:= FALSE;
+			MpAxisSlave.Power 					:= FALSE;
+			MpAxisMaster.MoveVelocity 			:= FALSE;
 			
-			IF NOT MpAxisSlave.Error AND NOT MpAxisMaster.Error THEN
-				axesCtrl.state 	  := AX_ERROR_CLEAR;
+			
+			IF  ButtonReset THEN	
+				MpAxisMaster.ErrorReset 			:= TRUE;
+				MpAxisSlave.ErrorReset 				:= TRUE;
+				MpAxisCamSequencer_0.ErrorReset 	:= TRUE;
+				MpAxisCamSequencer_0.StartSequence 	:= FALSE;
+				MpAxisCamSequencer_0.EndSequence   	:= TRUE;
+				axesCtrl.state 	  					:= AX_ERROR_CLEAR;
 			END_IF;
+			
+			
+			
 		
 		AX_ERROR_CLEAR:
-		
-			IF MpAxisSlave.PowerOn AND MpAxisMaster.PowerOn THEN
-				axesCtrl.state 	  := AX_READY;
+			
+			IF NOT MpAxisSlave.Error AND NOT MpAxisMaster.Error THEN
+				
+				MpAxisCamSequencer_0.EndSequence   	:= FALSE;
+				MpAxisCamSequencer_0.ErrorReset 	:= FALSE;
+				MpAxisMaster.ErrorReset 			:= FALSE;
+				MpAxisSlave.ErrorReset 				:= FALSE;
+				MpAxisMaster.Enable 				:= FALSE;
+				MpAxisSlave.Enable 					:= FALSE;
+				axesCtrl.state 	  					:= AX_INIT;
+				(*ErrorClear 			:= TRUE;*)
+				
+				(*	axesCtrl.state 	  		:= AX_ERROR_CLEAR;*)
 			END_IF;
-		
+			
+//			IF ErrorClear THEN
+//				MpAxisMaster.Enable 		:= FALSE;
+//				MpAxisSlave.Enable 			:= FALSE;
+//				ErrorClear 					:= FALSE;
+//				axesCtrl.state 	  				:= AX_ERROR_END;
+//			END_IF;
+			
+				
+			//			ELSE
+			//				MpAxisMaster.Power 			:= TRUE;
+			//				MpAxisSlave.Power 			:= TRUE;
+			
+//		
+//		AX_ERROR_END:
+//			
+//			IF (NOT MpAxisMaster.Active) AND (NOT MpAxisSlave.Active) THEN
+//				MpAxisMaster.Enable 		:= TRUE;
+//				MpAxisSlave.Enable 			:= TRUE;
+//			END_IF;	
+//			
+//			IF MpAxisMaster.Active AND MpAxisSlave.Active
+//				AND ButtonPower THEN
+//				MpAxisMaster.Power 			:= TRUE;
+//				MpAxisSlave.Power 			:= TRUE;
+//			END_IF;
+//			
+//			IF MpAxisSlave.PowerOn AND MpAxisMaster.PowerOn THEN
+//				axesCtrl.state 	  := AX_INIT;
+		//	ELSE
+				
+//			END_IF;
 		
 	END_CASE;
 	
