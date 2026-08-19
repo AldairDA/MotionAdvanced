@@ -5,5 +5,6 @@
     <Object Type="File" Description="Local variables">AxesCtrl.var</Object>
     <Object Type="File" Description="Local data types">AxesCtrl.typ</Object>
     <Object Type="Program" Language="IEC">AxesCtrl</Object>
+    <Object Type="Program" Language="IEC">Visu</Object>
   </Objects>
 </Package>

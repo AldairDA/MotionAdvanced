@@ -47,10 +47,15 @@ PROGRAM _INIT
 	CamAutomatDefinition.DataAddress := ADR(CamAutomatParam);
 	//constante para el numero de saltos en el Slave
 	HoleJump := 1;
-	
+	axesCtrl.param.velocity := 500;
 END_PROGRAM
 
 PROGRAM _CYCLIC
+	
+	(*variables Globales a Locales*)
+	axesCtrl.cmd.init 	:= gIO.Inputs.Init OR ButtonVelocity;
+	axesCtrl.cmd.reset 	:= gIO.Inputs.reset OR ButtonReset;
+	axesCtrl.cmd.stop 	:= gIO.Inputs.Stop OR ButtonStop;
 	
 	IF MpAxisMaster.Error OR MpAxisSlave.Error THEN
 		axesCtrl.state := AX_ERROR_ACTIVE;
@@ -59,6 +64,8 @@ PROGRAM _CYCLIC
 	CASE axesCtrl.state OF
 		
 		AX_INIT:
+			axesCtrl.status.stateAxes := 1;
+			
 			MpAxisMaster.Enable     			:= TRUE;
 			MpAxisSlave.Enable     				:= TRUE;
 			MpAxisCamSequencer_0.EndSequence   	:= FALSE;
@@ -77,6 +84,8 @@ PROGRAM _CYCLIC
 			END_IF;
 		
 		AX_CONFIG:
+			
+			axesCtrl.status.stateAxes := 2;
 //			MpAxisMaster.Power := FALSE;
 //			MpAxisSlave.Power  := FALSE;
 			AxisMasterParam.Homing.Mode := mcHOMING_DEFAULT;
@@ -97,6 +106,8 @@ PROGRAM _CYCLIC
 			
 		AX_POWER:
 			
+			axesCtrl.status.stateAxes := 3;
+			
 			MpAxisMaster.Power := TRUE;
 			MpAxisSlave.Power  := TRUE;
 			
@@ -110,7 +121,7 @@ PROGRAM _CYCLIC
 			
 		AX_HOMING_PROCESS:
 			
-			
+			axesCtrl.status.stateAxes := 4;
 			
 			IF NOT MpAxisMaster.IsHomed THEN
 				IF NOT MpAxisMaster.Home THEN
@@ -137,6 +148,8 @@ PROGRAM _CYCLIC
 		
 		AX_HOME_ABSOLUT:
 			
+			axesCtrl.status.stateAxes := 5;
+			
 			AxisMasterParam.Direction 		:= mcDIR_SHORTEST_WAY;
 			AxisMasterParam.Position 		:= 0;
 			AxisMasterParam.Velocity 		:= 100;
@@ -157,9 +170,9 @@ PROGRAM _CYCLIC
 				
 				AxisMasterParam.Direction 		:= mcDIR_POSITIVE;
 				AxisMasterParam.Position 		:= 0;
-				AxisMasterParam.Velocity 		:= 100;
-				AxisMasterParam.Acceleration 	:= 100;
-				AxisMasterParam.Deceleration 	:= 100;
+				AxisMasterParam.Velocity 		:= axesCtrl.param.velocity; //100;
+				AxisMasterParam.Acceleration 	:= axesCtrl.param.velocity; // 100;
+				AxisMasterParam.Deceleration 	:= axesCtrl.param.velocity; //100;
 				
 			
 				AxisSlaveParam.Direction	:= mcDIR_POSITIVE;
@@ -185,6 +198,8 @@ PROGRAM _CYCLIC
 			
 		AX_READY:
 			
+			axesCtrl.status.stateAxes := 6;
+			
 			IF MpAxisCoupling_0.Info.MasterReady AND 
 				MpAxisCoupling_0.Info.SlaveReady AND
 				NOT MpAxisCoupling_0.InSync OR NOT MpAxisCamSequencer_0.InCam OR MpAxisCamSequencer_0.InCompensation THEN
@@ -196,6 +211,8 @@ PROGRAM _CYCLIC
 			END_IF;
 		
 		AX_SYNC_PROCESS:
+			
+			axesCtrl.status.stateAxes := 7;
 			
 //			MC_GearInPos_0.MasterSyncPosition   := 170;
 //			MC_GearInPos_0.SlaveSyncPosition    := 210;
@@ -227,6 +244,7 @@ PROGRAM _CYCLIC
 			END_IF;			
 			
 		AX_AUTOMAT_CONFIG:
+			axesCtrl.status.stateAxes := 8;
 			
 			MpAxisCamSequencer_0.StartSequence	    := TRUE;
 			
@@ -237,14 +255,16 @@ PROGRAM _CYCLIC
 			END_IF;
 		
 		AX_IN_SYNC:
+			//estado de sincronia
+			axesCtrl.status.stateAxes := 9;
 			
-			IF EDGEPOS (ButtonVelocity) THEN
+			IF EDGEPOS (axesCtrl.cmd.init) THEN
 				MpAxisMaster.MoveVelocity := TRUE;
 //			ELSE
 //				MpAxisMaster.MoveVelocity := FALSE;
 			END_IF;
 			
-			IF EDGEPOS (ButtonStop) THEN
+			IF EDGEPOS (axesCtrl.cmd.stop) THEN
 				MpAxisMaster.MoveVelocity := FALSE;
 			END_IF;
 			
@@ -267,13 +287,15 @@ PROGRAM _CYCLIC
 		
 		AX_ERROR_ACTIVE:
 			
+			axesCtrl.status.stateAxes := 10;
+			
 			MpAxisCoupling_0.Gear 				:= FALSE;
 			MpAxisMaster.Power 					:= FALSE;
 			MpAxisSlave.Power 					:= FALSE;
 			MpAxisMaster.MoveVelocity 			:= FALSE;
 			
 			
-			IF  ButtonReset THEN	
+			IF  axesCtrl.cmd.reset THEN	
 				MpAxisMaster.ErrorReset 			:= TRUE;
 				MpAxisSlave.ErrorReset 				:= TRUE;
 				MpAxisCamSequencer_0.ErrorReset 	:= TRUE;
@@ -286,6 +308,8 @@ PROGRAM _CYCLIC
 			
 		
 		AX_ERROR_CLEAR:
+			
+			axesCtrl.status.stateAxes := 11;
 			
 			IF NOT MpAxisSlave.Error AND NOT MpAxisMaster.Error THEN
 				
@@ -346,6 +370,10 @@ PROGRAM _CYCLIC
 	axesCtrl.status.masterPosition := MpAxisMaster.Position;
 	axesCtrl.status.slavePosition := MpAxisSlave.Position;
 	 
+	(*Variables locales a globales*)
+	gCtrl.status.stateAxes 		:= axesCtrl.status.stateAxes;
+	gCtrl.status.moveActiveAxes := MpAxisMaster.MoveActive;
+	
 END_PROGRAM
 
 PROGRAM _EXIT

@@ -1,0 +1,4 @@
+VAR
+	gCtrl : gCtrl_type;
+	gIO : gIOctrl_type;
+END_VAR

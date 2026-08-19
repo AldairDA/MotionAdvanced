@@ -1,4 +1,10 @@
-
 VAR_CONFIG
-
+	Cyclic#3.::gIO.Outputs.lightRed[3] AT %QX."4XP0043.00-00W".DigitalOutput11;
+	Cyclic#3.::gIO.Outputs.lightGreen[1] AT %QX."4XP0043.00-00W".DigitalOutput01;
+	Cyclic#3.::gIO.Outputs.lightWhite[2]  AT %QX."4XP0043.00-00W".DigitalOutput08;
+	Cyclic#3.::gIO.Outputs.lightRed[2] AT %QX."4XP0043.00-00W".DigitalOutput07;
+	Cyclic#3.::gIO.Inputs.Init AT %IX."4XP0043.00-00W".DigitalInput01;
+	Cyclic#3.::gIO.Inputs.reset AT %IX."4XP0043.00-00W".DigitalInput02;
+	Cyclic#3.::gIO.Inputs.Stop AT %IX."4XP0043.00-00W".DigitalInput03;
+	Cyclic#3.::gIO.Outputs.lightYellow[1] AT %QX."4XP0043.00-00W".DigitalOutput02;
 END_VAR

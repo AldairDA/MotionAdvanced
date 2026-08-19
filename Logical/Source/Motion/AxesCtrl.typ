@@ -9,12 +9,16 @@ TYPE
 	axesCtrl_cmd_type : 	STRUCT 
 		power : BOOL;
 		home : BOOL;
+		init : BOOL;
+		stop : BOOL;
+		reset : BOOL;
 	END_STRUCT;
 	axesCtrl_param_type : 	STRUCT 
 		ratioNumerator : REAL;
 		ratioDenominator : REAL;
 		syncPos : REAL;
 		startDistance : REAL;
+		velocity : UINT;
 	END_STRUCT;
 	axesCtrl_status_type : 	STRUCT 
 		axesReadyToSync : BOOL;
@@ -25,6 +29,7 @@ TYPE
 		slaveIsHomed : BOOL;
 		slavePosition : LREAL;
 		masterPosition : LREAL;
+		stateAxes : USINT;
 	END_STRUCT;
 	axesCtrl_state_enum : 
 		(

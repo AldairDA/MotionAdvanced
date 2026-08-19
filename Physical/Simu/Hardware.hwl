@@ -2,13 +2,14 @@
 <?AutomationStudio FileVersion="4.9"?>
 <BR.AS.HardwareTopology>
   <TimeStamps>
-    <TimeStamp LogicalPath="Simu.Hardware.hw" LastWriteTime="12/19/2024 11:51:02" />
+    <TimeStamp LogicalPath="Simu.Hardware.hw" LastWriteTime="06/19/2026 11:21:02" />
   </TimeStamps>
   <Modules>
     <Module Name="4PPC70_0702_23B" Type="4PPC70.0702-23B" X="100" Y="100" />
     <Module Name="8LVA33.R0021D000-0" Type="8LVA33.R0021D000-0" X="238" Y="440" />
     <Module Name="8LVA33.R0021D000-0a" Type="8LVA33.R0021D000-0" X="238" Y="574" />
     <Module Name="80VD100PD.C022-01" Type="80VD100PD.C022-01" X="238" Y="256" />
+    <Module Name="4XP0043.00-00W" Type="4XP0043.00-00W" X="442" Y="323" />
   </Modules>
   <Links>
     <Link From="4PPC70_0702_23B" To="80VD100PD.C022-01" FromPort="IF1" ToPort="PLK1" IsRoutedByUser="False">
@@ -67,6 +68,18 @@
       <Point X="287.5" Y="573.1" />
       <Point X="287.5" Y="580.1" />
       <Point X="287.5" Y="580.1" />
+    </Link>
+    <Link From="4XP0043.00-00W" To="4PPC70_0702_23B" FromPort="X2X1" ToPort="IF5" IsRoutedByUser="False">
+      <Point X="506" Y="379" />
+      <Point X="506" Y="379" />
+      <Point X="506" Y="384" />
+      <Point X="506" Y="395" />
+      <Point X="435" Y="395" />
+      <Point X="435" Y="245" />
+      <Point X="181.299988" Y="245" />
+      <Point X="181.299988" Y="207" />
+      <Point X="181.299988" Y="202" />
+      <Point X="181.299988" Y="202" />
     </Link>
   </Links>
   <InfoElements />

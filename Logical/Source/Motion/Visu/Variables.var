@@ -1,0 +1,8 @@
+VAR
+	visuCtrl : visuCtrl_type;
+	MTBasicsPWM_lightRed : MTBasicsPWM;
+	MTBasicsPWM_lightWhite : MTBasicsPWM;
+	MTBasicsPWM_lightGreen : MTBasicsPWM;
+	MTBasicsPWM_lightYellow : MTBasicsPWM;
+	i : USINT;
+END_VAR
